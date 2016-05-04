@@ -1,0 +1,1 @@
+If you experiencing some difficulties, write title here and point on this at [Gitter](https://gitter.im/kriasoft/react-starter-kit)
