@@ -1,5 +1,3 @@
-## Documentation
-
 > This is mirror of [`react-starter-kit/docs/README.md`](https://github.com/kriasoft/react-starter-kit/blob/master/docs/README.md)
 
 ### General
