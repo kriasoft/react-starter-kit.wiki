@@ -19,3 +19,7 @@
 * [How to Integrate React Intl](https://github.com/kriasoft/react-starter-kit/blob/master/docs/recipes/how-to-integrate-react-intl.md)
 * [How to Integrate Disqus](https://github.com/kriasoft/react-starter-kit/blob/master/docs/recipes/how-to-integrate-disqus.md)
 * [How to make protected routes and components](https://gist.github.com/upq/6543070ceacbaa368e2a431dc5782779)
+
+### Other
+
+* [An extremely detailed and step-by-step guide to how the entire boilerplate project is wired from the `npm run start` command to the client side.](https://github.com/kriasoft/react-starter-kit/wiki/Extremely-detailed-guide-to-how-react-starter-kit-is-wired-and-works,-from-beginning-to-end)
