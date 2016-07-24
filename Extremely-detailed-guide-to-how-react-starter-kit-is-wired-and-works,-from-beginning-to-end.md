@@ -1,51 +1,12 @@
+_Note: in order to keep this as detailed and relevant at the same time as possible, the guide currently only covers everything from running a tool like `npm run start` to the end of server-side stuff. Still missing is a detailed explanation of what happens only on the client side._
+
+
+
 # The `react-starter-kit` in depth
 
 The `react-starter-kit`, or `rsk`, is a yet another boilerplate. It is intended to provide an example of a complete React-based, universal application with multiple persistence stores, GraphQL, and a modular design. It happens to be one of the more popular and better-designed boilerplates available, but it is also a bit more complicated than the average boilerplate, mainly because of its complexity.
 
 This guide explains in detail why the `rsk` is constructed as it is, an explanation that is sorely lacking from the current project. That includes, crucially, some detail about the persistence mechanisms it uses and the `tools` folder that backs all of the `npm run` commands.
-
-## High-level walkthrough
-
-The `rsk` consists of four root-level folders:
-
-* `doc`, which contains some useful documentations and guides on using the boilerplate (they do not overlap with this document, though);
-* `src`, which contains application sources for both client and server;
-* `test`, which contains a single configuration file for the `Mocha` test runner; and
-* `tools`, which contains the scripts used to bootstrap the execution environment in two environments (development and release) and for two targets (client and server), as well as some ancillary tasks for file system access and cleanup
-
-It also includes some other local configuration files:
-
-* `.editorconfig`, an IDE-neutral editor configuration specification file;
-* `.flowconfig`, a configuration file for the `flowjs` type system;
-* `.gitattributes`, a `git` configuration file
-* `.gitignore`, a file that specifies which files should not be indexed by `git`
-* `.travis.yml`, a configuration file for the `travisci` CI system;
-* `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE.txt`, and `README.md`, which cover recent changes, contribution instructions, license provisions, and readme-style instructions, respectively; and
-* `package.json`, which specifies the `dependencies`, `devDependencies`, and `scripts` for the project
-
-### The `src` folder
-
-Since the `doc` folder is inert, it makes sense to start with the `src` folder. It is organized as follows:
-
-* `components`: contains only folders named after the `React.Component` subclass they contain
-* `content`: inert folder that contains text (`markdown`) content to be rendered
-* `core`: seems to be use to store application logic and whatever cannot fit into the other top-level folders, which includes:
-    * `fetch`: contains client and server-specific `fetch` functions for grabbing data from the server
-        * `fetch.client.js`: imports the `whatwg-fetch` library and exports the `fetch` function bound to itself
-        * `fetch.server.js`: exports a wrapped version of `fetch` from `node-fetch` that prepends the protocol/hostname
-        * `package.json`*
-    * `DOMUtils.js`: four utility functions:
-        * `addEventListener(el, event, listenerFunc)`
-        * `removeEventListener(el, event, listenerFunc)`
-        * `windowScrollX()`
-        * `windowScrollY()`
-    * `history.js`: includes a call to `useQueries` from the `npm` package `history`, to set up a `history` store
-    * `passport.js`: sets up the `passport-facebook` authentication strategy for `passport`
-* `data`: folder that contains data access/retrieval, schema/models, and persistence logic
-* `public`: simply holds a number of image and XML files intended to be consumed by browsers (like `favicon.ico`)
-* `routes`: contains each of the child routes provided to `universal-router` such taht each subfolder is named after the `route` `uri`
-    * `index.js`
-
     
 ## `babel-node tools/run ???`
 
