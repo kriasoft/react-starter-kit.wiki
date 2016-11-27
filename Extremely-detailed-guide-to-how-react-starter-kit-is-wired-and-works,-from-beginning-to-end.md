@@ -64,7 +64,7 @@ The answer is within the conditional:
       const module = require(`./${process.argv[2]}.js`).default;
       run(module).catch(err => { console.error(err.stack); process.exit(1); });    
 
-The first line is a call to delete the `require` cache for the current module's `filename`. Whenever a `module` is `require`d, it typically stays `cached` for the duration of the request or command or run. However, using `delete require.cache`, a developer can force the `module` to reload.
+The first line is a call to delete the `require` cache for the current module's `filename`. Whenever a `module` is `required`, it typically stays `cached` for the duration of the request or command or run. However, using `delete require.cache`, a developer can force the `module` to reload.
 
 That would be important - that is, `run.js` needs to be reloaded - if a developer plans on calling `run` more than once. The `delete` removes the responsibility of clearing the cache from the developer.
 
