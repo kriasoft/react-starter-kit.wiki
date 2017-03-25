@@ -52,8 +52,8 @@ The `run` function is explained in the next section, and the other function `for
 
 The other part of the script, the conditional inside of the `if` block, runs whenever both of the following are true:
 
-1. The module is imported as a module rather than called as a command. That is, `require.main === module` iff the module is running as an imported module and not as a command.
-2. At least one argument is provided to the original `process`. Recall that `process.argv` *always* includes at least two arguments, `['node', 'myScript.js']`, so the first "real" argument exists iff `process.argv.length > 2`
+1. The module is imported as a module rather than called as a command. That is, `require.main === module` if the module is running as an imported module and not as a command.
+2. At least one argument is provided to the original `process`. Recall that `process.argv` *always* includes at least two arguments, `['node', 'myScript.js']`, so the first "real" argument exists if `process.argv.length > 2`
 
 That second condition, by the way, doesn't seem to make a lot of sense at first glance. Why would the author check that this is not being called as a command and then parse out command arguments?
 
